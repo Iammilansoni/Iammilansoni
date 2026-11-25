@@ -92,15 +92,16 @@ GitHub Actions CI/CD · **$0/month** free-tier production deployments
 **AI document intelligence & compliance for mining**
 `SIH 2023 National Winner` · `Solo rebuild, Jun 2025 →`
 
-5 specialized agents across 4 providers — 4 run on upload (classifier first, then three
-concurrently), a 5th audits compliance on demand. **No agent framework:** orchestration is
-hand-written on `asyncio.gather()` with per-agent error isolation and quota-aware failover.
-Hybrid retrieval (pgvector HNSW **+ Postgres full-text**, fused with Reciprocal Rank
-Fusion) then cross-encoder reranked — **gated in CI at Hit Rate@5 1.000**, at $0/month.
+5 specialized agents across 4 providers (Groq, NVIDIA NIM, Mistral, Gemini) — 4 run on
+upload (classifier first, then three concurrently), a 5th audits compliance on demand.
+**No agent framework:** orchestration is hand-written on `asyncio.gather()` with per-agent
+error isolation and quota-aware failover. Hybrid retrieval (pgvector HNSW **+ Postgres
+full-text**, fused with Reciprocal Rank Fusion) then cross-encoder reranked — **gated in CI
+at Hit Rate@5 1.000**, at $0/month.
 
-`FastAPI` `Next.js 16` `React 19` `pgvector` `Supabase` `Upstash` `Clerk` `Docker`
+`FastAPI` `Python 3.14` `uv` `Next.js 16` `React 19` `NVIDIA NIM` `pgvector` `Supabase` `Upstash` `Clerk` `Docker`
 
-[🔗 Code](https://github.com/Iammilansoni/MiningNiti) · [🌐 Live](https://miningniti.vercel.app/) · [📖 Spotlight](#-miningniti--the-flagship)
+[🔗 Code](https://github.com/Iammilansoni/MiningNiti) · [🌐 Live](https://miningniti.vercel.app/) · [🤗 API](https://milan1-miningniti-api.hf.space/api/v1/health) · [📖 Spotlight](#-miningniti--the-flagship)
 
 </td>
 <td width="50%" valign="top">
@@ -168,42 +169,44 @@ plus BERT quiz generation and a spaCy chatbot answering under 2s at load.
 
 **The 2023 prototype** → single-pass LangChain RAG chatbot over FAISS, running locally.
 
-**Today** → 5 agents across 3 LLM providers with quota-aware failover, hybrid retrieval
-with cross-encoder reranking, a blocking retrieval-quality CI gate, Clerk JWT auth with
-SSRF and prompt-injection guards, and 36 REST endpoints live on free-tier infrastructure.
+**Today** → 5 specialized agents across 3 LLM providers (**Groq**, **NVIDIA NIM**, **Mistral**) with
+quota-aware failover + **Gemini** 768d embeddings, hybrid retrieval (`pgvector` HNSW +
+PostgreSQL `tsvector` GIN + `MiniLM` cross-encoder reranking), a blocking retrieval-quality CI
+gate, Clerk RS256 auth with SSRF and prompt-injection guards, **37 REST endpoints**, and
+content-addressed Redis caching live on free-tier infrastructure.
 
 </td></tr>
 </table>
 
 ```
-Document Upload
+Document Upload (Streaming MIME · DNS SSRF Guard)
       │
       ▼
-  Classifier ─────── Groq · runs FIRST, its category feeds the rest
- (gpt-oss-120b)
+  Classifier ─────────── Groq (gpt-oss-120b) ↔ NVIDIA NIM · runs FIRST
       │
- ┌────┴──────┬──────────────┐   asyncio.gather()
- ▼           ▼              ▼
-Safety     Entity       Summarizer     ← skipped when the category
-Analyzer  Extractor                       doesn't warrant it
-(Mistral) (Cerebras)   (Cerebras)
- └────┬──────┴──────────────┘
+ ┌────┴─────────┬─────────────────┐   asyncio.gather()
+ ▼              ▼                 ▼
+Safety       Entity           Summarizer   ← Safety skipped for non-safety docs;
+Analyzer    Extractor          (NVIDIA NIM   complete runs cached by SHA-256 in Redis
+(Mistral     (NVIDIA NIM        ↔ Groq)
+ ↔ NIM/Groq)  ↔ Groq)
+ └────┬─────────┴─────────────────┘
       ▼
- Chunks + Embeddings → pgvector (HNSW)
+ Table-Safe Chunks + 768d Gemini Embeddings → Supabase PostgreSQL (pgvector HNSW + GIN)
 
- Compliance Auditor (Groq) runs separately, ON DEMAND
- → per-clause Pass / Fail / Not Addressed matrix
+ Compliance Auditor (Groq ↔ NVIDIA NIM) runs separately, ON DEMAND
+ → 5-clause batched compliance matrix (compliant / gap / missing / not_applicable)
 ```
 
 **Retrieval pipeline** — query → 23 injection-guard patterns + 1,500-char cap → Gemini
 `gemini-embedding-001` (768-dim) → pgvector cosine (HNSW) fused with Postgres full-text
 `ts_rank_cd` via Reciprocal Rank Fusion (k=60) → over-fetch 20 → `ms-marco-MiniLM-L-6-v2`
 cross-encoder rerank to top 5 → streamed over SSE with inline `[Document, Page X]`
-citations.
+citations (supporting PDF, plain text, DOCX, and image OCR).
 
-> The lexical arm is PostgreSQL full-text search, **not true BM25** — real BM25 needs an
-> extension like `pg_search`. Everyone writes "hybrid BM25 + vector"; I'd rather be precise
-> than round up.
+> The lexical arm is PostgreSQL full-text search (`STORED tsvector` GIN), **not true BM25** —
+> real BM25 needs an extension like `pg_search`. Everyone writes "hybrid BM25 + vector"; I'd
+> rather be precise than round up.
 
 **Retrieval quality — a blocking CI gate**, scored on 12 labelled queries over a 130-chunk
 mining corpus. If it drops below the floor, the build fails:
@@ -215,9 +218,10 @@ mining corpus. If it drops below the floor, the build fails:
 | Recall@5 | 0.85 | **0.958** |
 | nDCG@5 | 0.75 | **0.968** |
 
-<sub>**242 tests** run green as blocking gates on every push (215 unit + 27 integration);
-274 collected once the eval suites are counted · 27.1K lines across two apps ·
-$0/month infrastructure.</sub>
+<sub>**321 unit tests** (262 pytest unit + 59 pillar architecture unittest) and **18 retrieval
+metric checks** pass offline (`black`, `isort`, `eslint`, and Next.js build gated in CI);
+**380 tests collected** across unit, PostgreSQL integration, and LLM-eval suites · Python 3.14
+(`uv`) + Next.js 16 · **$0/month** infrastructure (Vercel + HuggingFace Docker Spaces + Supabase).</sub>
 
 ---
 
@@ -328,7 +332,7 @@ into the broader shipped fix. 25/25 Vitest + 30/30 Node test-runner coverage.
 
 **LLM Providers**<br/>
 <img src="https://img.shields.io/badge/Groq-F55036?style=flat-square"/>
-<img src="https://img.shields.io/badge/Cerebras-6C2EB9?style=flat-square"/>
+<img src="https://img.shields.io/badge/NVIDIA_NIM-76B900?style=flat-square&logo=nvidia&logoColor=white"/>
 <img src="https://img.shields.io/badge/Mistral-FF7000?style=flat-square&logo=mistralai&logoColor=white"/>
 <img src="https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white"/>
 <img src="https://img.shields.io/badge/Anthropic-191919?style=flat-square&logo=anthropic&logoColor=white"/>
