@@ -143,12 +143,12 @@ Ablated FlashRank off after benchmarking showed it degraded short-command routin
 <td width="50%" valign="top">
 
 ### 🎓 SmartLearnX
-**AI-powered Learning Management System**
+**AI-assisted Learning Management System**
 `Freelance`
 
-Adaptive LMS with dropout prediction (Logistic Regression, **91.4%** accuracy) and
-performance forecasting (Random Forest, **R² = 0.89**) served from a FastAPI microservice,
-plus BERT quiz generation and a spaCy chatbot answering under 2s at load.
+Adaptive LMS with Logistic Regression dropout risk scoring and Random Forest performance
+forecasting served from a FastAPI microservice, plus BERT quiz generation and a spaCy
+student support chatbot behind a React/Node.js frontend.
 
 `React` `TypeScript` `Node.js` `FastAPI` `MongoDB` `Redis` `Docker`
 
@@ -231,24 +231,13 @@ metric checks** pass offline (`black`, `isort`, `eslint`, and Next.js build gate
 
 <table>
 <tr>
-<td width="22%" valign="top"><b>Jul – Sep<br/>2026</b></td>
+<td width="22%" valign="top"><b>Oct – Dec<br/>2025</b></td>
 <td width="78%" valign="top">
-
-**Open Source Contributor · [OmniRoute](https://github.com/cheaper-inference/OmniRoute)** — *Remote*
-Universal AI gateway — **90k+★**, **375+ providers** (1,400+ models), **21,000+ tests**. **7 PRs merged**
-across usage telemetry, provider routing, schema constraints, Turbopack fixes, frontend UI, and i18n CI.
-
-</td>
-</tr>
-<tr>
-<td valign="top"><b>Oct – Dec<br/>2025</b></td>
-<td valign="top">
 
 **Full Stack Developer Intern · nTheta Works Pvt. Ltd.** — *Remote*
 Engineered an internal two-stage semantic API-template search pipeline (Ollama embeddings → Redis HNSW →
-FlashRank reranking) for an enterprise LLM API-testing platform — **+40%** template-matching
-accuracy, **−60%** manual QA effort. Shipped async FastAPI services, Next.js dashboards (8 LLM
-providers), 6-service Docker Compose stack, and 18 Alembic migrations.
+FlashRank reranking) for an enterprise LLM API-testing platform. Shipped async FastAPI services,
+Next.js dashboards (8 LLM providers), 6-service Docker Compose stack, and 18 Alembic migrations.
 
 </td>
 </tr>
@@ -257,10 +246,9 @@ providers), 6-service Docker Compose stack, and 18 Alembic migrations.
 <td valign="top">
 
 **AI & Full Stack Developer · Freelance** — *Remote*
-Built SmartLearnX, an AI-powered LMS with dropout prediction (Logistic Regression,
-**91.4%**) and performance forecasting (Random Forest, **R² = 0.89**) deployed as a FastAPI
-microservice behind a React/Node.js frontend. Added BERT quiz generation and a spaCy
-chatbot serving sub-2-second responses under load.
+Built SmartLearnX, an AI-assisted LMS with Logistic Regression dropout risk scoring and
+Random Forest performance forecasting in a FastAPI microservice behind a React/Node.js frontend,
+plus BERT quiz generation and a spaCy chatbot.
 
 </td>
 </tr>
@@ -269,10 +257,8 @@ chatbot serving sub-2-second responses under load.
 <td valign="top">
 
 **Full Stack Developer Intern · OBG Outsourcing Pvt. Ltd.** — *Jaipur*
-Led FinSageAI360, a multi-tenant financial-intelligence SaaS — cut monthly close reporting
-time by **45%** and manual operational effort by **30%** via AI anomaly detection and
-real-time KPI dashboards. Designed a JWT-authenticated REST API (Node.js/Express/MongoDB)
-with granular RBAC for multi-tenant data isolation.
+Built JWT-authenticated REST APIs (Node.js/Express/MongoDB) with granular RBAC for multi-tenant
+ledger isolation and automated financial anomaly-validation checks for FinSageAI360 dashboards.
 
 </td>
 </tr>
@@ -281,9 +267,8 @@ with granular RBAC for multi-tenant data isolation.
 <td valign="top">
 
 **Software Developer Intern · Om Logistics Ltd.** — *Delhi*
-Optimized enterprise document search with LangChain + FAISS embeddings — **−70%** query
-latency across 10,000+ documents and **+40%** retrieval accuracy. Built Node.js REST APIs
-automating logistics workflows, eliminating 20% of manual data entry.
+Implemented semantic document search across logistics records using Python, LangChain, and
+FAISS embeddings alongside Node.js REST APIs automating internal lookup workflows.
 
 </td>
 </tr>
@@ -291,19 +276,18 @@ automating logistics workflows, eliminating 20% of manual data entry.
 
 ---
 
-## 🔧 Open Source — OmniRoute
+## 🔧 Open Source Contributions — OmniRoute (Jul – Sep 2026)
 
-<sub>A 90k+★ universal AI gateway: one OpenAI-compatible endpoint over 375+ providers, MCP server, A2A protocol, 21,000+ tests.</sub>
+<sub>Part-time contributor to a 90k+★ universal AI gateway: one OpenAI-compatible endpoint over 375+ providers, MCP server, A2A protocol, 21,000+ tests.</sub>
 
 | PR | What it took | Impact |
 |:--|:--|:--|
 | [**#13969**](https://github.com/cheaper-inference/OmniRoute/pull/13969) | Parse Claude-format `thinking` blocks for observed reasoning usage telemetry | Fixes missing reasoning token accounting |
-| [**#9397**](https://github.com/cheaper-inference/OmniRoute/pull/9397) | Enforce `gemini-web` reasoning and tool constraints — provider capabilities modelled declaratively rather than patched at the call site | Fixes malformed requests to a strict provider |
+| [**#9397**](https://github.com/cheaper-inference/OmniRoute/pull/9397) | Enforce `gemini-web` reasoning and tool constraints declaratively rather than patching call sites | Fixes malformed requests to a strict provider |
 | [**#9353**](https://github.com/cheaper-inference/OmniRoute/pull/9353) | Correct reset-window strategy prioritization in the router | Routing picks the right provider under quota pressure |
 | [**#6366**](https://github.com/cheaper-inference/OmniRoute/pull/6366) | Dynamic import for MITM + fixed Turbopack over-bundling warnings | Smaller bundle, clean build output |
 | [**#6245**](https://github.com/cheaper-inference/OmniRoute/pull/6245) | Accessible **"Configured Only"** filter for provider rankings — live `/api/providers` state → filterable grid, `role="switch"` + `aria-checked`, `useEffect` cleanup | 168 additions / 4 files, 9/9 tests, shipped v3.8.45 |
-| [**#6209**](https://github.com/cheaper-inference/OmniRoute/pull/6209) | **Claude 5 Sonnet** into the `claude_web` provider registry with a regression test | Signed commit merged within hours of the model's release |
-| [**#6105**](https://github.com/cheaper-inference/OmniRoute/pull/6105) | Audited 9 core docs + 20+ localized READMEs across **42 locales**; corrected stale architecture facts (routing strategies 13→17, service modules 36→134) | Passed `docs-sync-strict`, zero regressions, v3.8.44 |
+| [**#6209**](https://github.com/cheaper-inference/OmniRoute/pull/6209) | **Claude 5 Sonnet** into the `claude_web` provider registry with a regression test | Signed commit merged within hours of release |
 
 **Also adopted into upstream** — after diagnosing an HTTP 400 memory-injection regression for
 strict LLM providers ([**#6172**](https://github.com/cheaper-inference/OmniRoute/pull/6172)),
