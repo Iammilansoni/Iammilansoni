@@ -40,7 +40,7 @@ education:  B.Tech CSE @ Global Institute of Technology, Jaipur — CGPA 8.10/10
 recognition:
   - SIH 2023 National Winner — Ministry of Coal, top 1% of 44,000+ teams
   - Scopus-indexed publication — PiCET-2026 (IET Conference Proceedings)
-open_source: 6 PRs merged into OmniRoute — 53k★ AI gateway, 230+ providers, 21,000+ tests
+open_source: 7 PRs merged into OmniRoute — 90k+★ AI gateway, 375+ providers, 21,000+ tests
 open_to:    [Full-time roles, Freelance projects, AI consulting]
 ```
 
@@ -92,8 +92,8 @@ GitHub Actions CI/CD · **$0/month** free-tier production deployments
 **AI document intelligence & compliance for mining**
 `SIH 2023 National Winner` · `Solo rebuild, Jun 2025 →`
 
-5 specialized agents across 4 providers (Groq, NVIDIA NIM, Mistral, Gemini) — 4 run on
-upload (classifier first, then three concurrently), a 5th audits compliance on demand.
+5 specialized agents across 3 LLM providers (Groq, NVIDIA NIM, Mistral) + Gemini embeddings —
+4 run on upload (classifier first, then three concurrently), a 5th audits compliance on demand.
 **No agent framework:** orchestration is hand-written on `asyncio.gather()` with per-agent
 error isolation and quota-aware failover. Hybrid retrieval (pgvector HNSW **+ Postgres
 full-text**, fused with Reciprocal Rank Fusion) then cross-encoder reranked — **gated in CI
@@ -125,15 +125,17 @@ trained and the table is published **even though the proposed model loses**.
 <tr>
 <td width="50%" valign="top">
 
-### ⚡ [NLPForge](https://github.com/Iammilansoni/NLPFT-2)
-**NL → executable API test cases**
-`Built at nTheta Works`
+### ⚡ [NLPForge (NLPFT-2)](https://github.com/Iammilansoni/NLPFT-2)
+**NL → validated REST API router**
+`Solo v2 rebuild · evolved from nTheta Works v1`
 
-Two-stage retrieval: Ollama embeddings → Redis Stack HNSW KNN → FlashRank cross-encoder
-reranking, with LLM slot extraction across **8 providers** and 15+ embedding models.
-**+40%** template-matching accuracy, **−60%** manual QA effort.
+Routes plain-English instructions (`"refund order 8820"`) to OpenAPI-validated REST endpoints
+across **20+ LLM & embedding providers** via `pgvector` HNSW, Pydantic rules + local Ollama
+fallback, and PostgreSQL Row-Level Security (**43** tenancy endpoints, **229** pytest tests).
+Ablated FlashRank off after benchmarking showed it degraded short-command routing
+(**59% → 80%** top-1, **97%** top-3 on 180-query CI gate; **98%** precision cutting invented values **55 → 1**).
 
-`FastAPI` `Next.js 16` `SQLAlchemy 2.0` `PostgreSQL` `Redis Stack` `FlashRank`
+`FastAPI` `PostgreSQL + pgvector` `RLS` `SQLAlchemy 2.0` `Pydantic v2` `Celery` `Next.js`
 
 [🔗 Code](https://github.com/Iammilansoni/NLPFT-2)
 
@@ -158,7 +160,7 @@ plus BERT quiz generation and a spaCy chatbot answering under 2s at load.
 
 ## 🏆 MiningNiti — the flagship
 
-> **Two builds, four years apart.** The Smart India Hackathon 2023 entry — a *team*
+> **Two builds, two years apart.** The Smart India Hackathon 2023 entry — a *team*
 > prototype against the Ministry of Coal problem statement — won the National Finale and
 > was recognized by Coal India Limited & CMPDI. **This repository is not that codebase.**
 > It is an independent, ground-up rebuild started June 2025 and developed solo since, with
@@ -229,12 +231,12 @@ metric checks** pass offline (`black`, `isort`, `eslint`, and Next.js build gate
 
 <table>
 <tr>
-<td width="22%" valign="top"><b>Jul 2026 –<br/>Present</b></td>
+<td width="22%" valign="top"><b>Jul – Sep<br/>2026</b></td>
 <td width="78%" valign="top">
 
-**Open Source Contributor · [OmniRoute](https://github.com/diegosouzapw/OmniRoute)** — *Remote*
-Universal AI gateway — **53k★**, 230+ LLM providers, 21,000+ tests. **6 PRs merged** across
-backend schema design, provider integrations, routing logic and frontend.
+**Open Source Contributor · [OmniRoute](https://github.com/cheaper-inference/OmniRoute)** — *Remote*
+Universal AI gateway — **90k+★**, **375+ providers** (1,400+ models), **21,000+ tests**. **7 PRs merged**
+across usage telemetry, provider routing, schema constraints, Turbopack fixes, frontend UI, and i18n CI.
 
 </td>
 </tr>
@@ -243,10 +245,10 @@ backend schema design, provider integrations, routing logic and frontend.
 <td valign="top">
 
 **Full Stack Developer Intern · nTheta Works Pvt. Ltd.** — *Remote*
-Engineered a two-stage semantic retrieval pipeline (Ollama embeddings → Redis HNSW →
-FlashRank reranking) for NLPForge, an enterprise LLM API-testing platform — **+40%**
-template-matching accuracy, **−60%** manual QA effort. Shipped async FastAPI microservices
-and Next.js/TypeScript dashboards, containerized with Docker Compose and CI/CD on Linux.
+Engineered **NLPForge v1** two-stage semantic template search (Ollama embeddings → Redis HNSW →
+FlashRank reranking) for an enterprise LLM API-testing platform — **+40%** template-matching
+accuracy, **−60%** manual QA effort. Shipped async FastAPI services, Next.js dashboards (8 LLM
+providers), 6-service Docker Compose stack, and 18 Alembic migrations.
 
 </td>
 </tr>
@@ -291,22 +293,22 @@ automating logistics workflows, eliminating 20% of manual data entry.
 
 ## 🔧 Open Source — OmniRoute
 
-<sub>A 53k★ universal AI gateway: one OpenAI-compatible endpoint over 230+ providers, MCP server, A2A protocol, 21,000+ tests.</sub>
+<sub>A 90k+★ universal AI gateway: one OpenAI-compatible endpoint over 375+ providers, MCP server, A2A protocol, 21,000+ tests.</sub>
 
 | PR | What it took | Impact |
 |:--|:--|:--|
-| [**#9397**](https://github.com/diegosouzapw/OmniRoute/pull/9397) | Enforce `gemini-web` reasoning and tool constraints — provider capabilities modelled declaratively rather than patched at the call site | Fixes malformed requests to a strict provider |
-| [**#9353**](https://github.com/diegosouzapw/OmniRoute/pull/9353) | Correct reset-window strategy prioritization in the router | Routing picks the right provider under quota pressure |
-| [**#6366**](https://github.com/diegosouzapw/OmniRoute/pull/6366) | Dynamic import for MITM + fixed Turbopack over-bundling warnings | Smaller bundle, clean build output |
-| [**#6245**](https://github.com/diegosouzapw/OmniRoute/pull/6245) | Accessible **"Configured Only"** filter for provider rankings — live `/api/providers` state → filterable grid, `role="switch"` + `aria-checked`, `useEffect` cleanup | 168 additions / 4 files, 9/9 tests, shipped v3.8.45 |
-| [**#6209**](https://github.com/diegosouzapw/OmniRoute/pull/6209) | **Claude 5 Sonnet** into the `claude_web` provider registry with a regression test | Signed commit merged within hours of the model's release |
-| [**#6105**](https://github.com/diegosouzapw/OmniRoute/pull/6105) | Audited 9 core docs + 20+ localized READMEs across **42 locales**; corrected stale architecture facts (routing strategies 13→17, service modules 36→134) | Passed `docs-sync-strict`, zero regressions, v3.8.44 |
+| [**#13969**](https://github.com/cheaper-inference/OmniRoute/pull/13969) | Parse Claude-format `thinking` blocks for observed reasoning usage telemetry | Fixes missing reasoning token accounting |
+| [**#9397**](https://github.com/cheaper-inference/OmniRoute/pull/9397) | Enforce `gemini-web` reasoning and tool constraints — provider capabilities modelled declaratively rather than patched at the call site | Fixes malformed requests to a strict provider |
+| [**#9353**](https://github.com/cheaper-inference/OmniRoute/pull/9353) | Correct reset-window strategy prioritization in the router | Routing picks the right provider under quota pressure |
+| [**#6366**](https://github.com/cheaper-inference/OmniRoute/pull/6366) | Dynamic import for MITM + fixed Turbopack over-bundling warnings | Smaller bundle, clean build output |
+| [**#6245**](https://github.com/cheaper-inference/OmniRoute/pull/6245) | Accessible **"Configured Only"** filter for provider rankings — live `/api/providers` state → filterable grid, `role="switch"` + `aria-checked`, `useEffect` cleanup | 168 additions / 4 files, 9/9 tests, shipped v3.8.45 |
+| [**#6209**](https://github.com/cheaper-inference/OmniRoute/pull/6209) | **Claude 5 Sonnet** into the `claude_web` provider registry with a regression test | Signed commit merged within hours of the model's release |
+| [**#6105**](https://github.com/cheaper-inference/OmniRoute/pull/6105) | Audited 9 core docs + 20+ localized READMEs across **42 locales**; corrected stale architecture facts (routing strategies 13→17, service modules 36→134) | Passed `docs-sync-strict`, zero regressions, v3.8.44 |
 
-**The one I'm proudest of** — [#6225](https://github.com/diegosouzapw/OmniRoute/pull/6225): diagnosed an HTTP 400
-regression hitting strict LLM providers (Xiaomi MiMo), caused by system-message ordering in
-the memory-injection pipeline. Rather than special-casing the provider, I proposed a
-**declarative Zod schema flag** — `systemMessageMustBeFirst` — which the maintainer adopted
-into the broader shipped fix. 25/25 Vitest + 30/30 Node test-runner coverage.
+**Also adopted into upstream** — after diagnosing an HTTP 400 memory-injection regression for
+strict LLM providers ([**#6172**](https://github.com/cheaper-inference/OmniRoute/pull/6172)),
+I proposed a declarative `systemMessageMustBeFirst` Zod schema flag design which the maintainer
+adopted directly into the shipped [**#6225**](https://github.com/cheaper-inference/OmniRoute/pull/6225) fix.
 
 ---
 
@@ -353,7 +355,7 @@ into the broader shipped fix. 25/25 Vitest + 30/30 Node test-runner coverage.
 
 <div align="center">
 
-<img src="assets/stats.svg" alt="Language mix across 57 public repositories: TypeScript 71.0%, Python 16.7%, JavaScript 8.0%, Shell 1.8%, CSS 1.5%. 448 commits in the past year, 18 pull requests merged, 57 public repositories." width="100%" />
+<img src="assets/stats.svg" alt="Language mix across 50 repositories: TypeScript 69.6%, Python 18.2%, JavaScript 8.1%, Shell 1.9%, CSS 1.4%. 700 commits in the past year, 32 pull requests merged, 50 repositories." width="100%" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=iammilansoni&hide_border=true&theme=tokyo-night&bg_color=0D1117&color=6C63FF&line=6C63FF&point=ffffff" />
@@ -374,9 +376,9 @@ rendering as broken images here.</sub>
 
 Long-form engineering write-ups on what actually broke and why:
 
-- 📝 [**How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon**](https://milansoni.vercel.app/blog/building-multi-agent-ai) — the 5-agent architecture, and what real-world GenAI cost me to learn
+- 📝 [**How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon**](https://milansoni.vercel.app/blog/building-multi-agent-ai) — the 5-agent architecture, updated for the 2026 rebuild
 - 📝 [**Stop Overpaying for Vector DBs: A Production Hybrid RAG Pipeline for $0/Month**](https://milansoni.vercel.app/blog/hybrid-rag-pipeline-zero-cost) — pgvector + Postgres full-text + RRF, and where the free tiers actually bite
-- 📝 [**The State Machine Paradigm: Why I Ditched Linear LLM Chains for LangGraph**](https://milansoni.vercel.app/blog/langgraph-multi-agent-state-machine) — per-agent error isolation, conditional branching, fallback routed by token budget
+- 📝 [**The State Machine Paradigm: Why I Ditched Linear LLM Chains for LangGraph**](https://milansoni.vercel.app/blog/langgraph-multi-agent-state-machine) — earlier state-machine stage before migrating the 2026 rebuild to `asyncio.gather()`
 - 📝 [**RSC + Streaming LLMs: A Zero-Latency AI Dashboard with Next.js Server Actions**](https://milansoni.vercel.app/blog/rsc-streaming-llms-nextjs)
 
 More on [my blog](https://milansoni.vercel.app/blog) and [Medium](https://medium.com/@milansoni96946).
