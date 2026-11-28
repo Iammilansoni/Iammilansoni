@@ -276,7 +276,7 @@ FAISS embeddings alongside Node.js REST APIs automating internal lookup workflow
 
 ---
 
-## 🔧 Open Source Contributions — OmniRoute (Jul – Sep 2026)
+## 🔧 Open Source Contributions — OmniRoute (Jul 2026 – Present)
 
 <sub>Part-time contributor to a 90k+★ universal AI gateway: one OpenAI-compatible endpoint over 375+ providers, MCP server, A2A protocol, 21,000+ tests.</sub>
 
