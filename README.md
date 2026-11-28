@@ -125,9 +125,9 @@ trained and the table is published **even though the proposed model loses**.
 <tr>
 <td width="50%" valign="top">
 
-### ⚡ [NLPForge (NLPFT-2)](https://github.com/Iammilansoni/NLPFT-2)
+### ⚡ [NLPForge](https://github.com/Iammilansoni/NLPFT-2)
 **NL → validated REST API router**
-`Solo v2 rebuild · evolved from nTheta Works v1`
+`FastAPI · pgvector HNSW · PostgreSQL RLS`
 
 Routes plain-English instructions (`"refund order 8820"`) to OpenAPI-validated REST endpoints
 across **20+ LLM & embedding providers** via `pgvector` HNSW, Pydantic rules + local Ollama
@@ -245,7 +245,7 @@ across usage telemetry, provider routing, schema constraints, Turbopack fixes, f
 <td valign="top">
 
 **Full Stack Developer Intern · nTheta Works Pvt. Ltd.** — *Remote*
-Engineered **NLPForge v1** two-stage semantic template search (Ollama embeddings → Redis HNSW →
+Engineered an internal two-stage semantic API-template search pipeline (Ollama embeddings → Redis HNSW →
 FlashRank reranking) for an enterprise LLM API-testing platform — **+40%** template-matching
 accuracy, **−60%** manual QA effort. Shipped async FastAPI services, Next.js dashboards (8 LLM
 providers), 6-service Docker Compose stack, and 18 Alembic migrations.
