@@ -20,7 +20,7 @@ ACCENT = "#6C63FF"
 # Deliberately omits stars and followers: they are not the signal here.
 QUERY = """
 { user(login: "%s") {
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
       totalCount
       nodes { languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
         edges { size node { name color } } } }

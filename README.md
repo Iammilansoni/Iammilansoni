@@ -11,7 +11,7 @@
 
 ### AI Engineer · Backend & Full Stack Developer
 
-<a href="https://milansoni.vercel.app"><img src="https://readme-typing-svg.demolab.com/?lines=Production+RAG+%E2%80%94+hybrid+search+%2B+reranking;Multi-agent+LLM+orchestration%2C+no+framework;Retrieval+quality+gated+in+CI;SIH+2023+National+Winner+%F0%9F%8F%86;Scopus-Indexed+Researcher;Open+to+Full-Time+Roles+%26+Freelance&font=Fira+Code&center=true&width=680&height=45&color=6C63FF&vCenter=true&size=21&pause=900" alt="What I build" /></a>
+<a href="https://milansoni.vercel.app"><img src="https://readme-typing-svg.demolab.com/?lines=Production+RAG+%E2%80%94+hybrid+search+%2B+reranking;Multi-agent+LLM+orchestration%2C+no+framework;Retrieval+quality+gated+in+CI;SIH+2023+National+Winner+%F0%9F%8F%86;Scopus-Indexed+Researcher;Open+to+Full-Time+Roles+%C2%B7+Relocation+%26+Remote&font=Fira+Code&center=true&width=680&height=45&color=6C63FF&vCenter=true&size=21&pause=900" alt="What I build" /></a>
 
 <p>
   <a href="https://milansoni.vercel.app"><img src="https://img.shields.io/badge/Portfolio-milansoni.vercel.app-6C63FF?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
@@ -23,7 +23,7 @@
 <p>
   <img src="https://komarev.com/ghpvc/?username=iammilansoni&label=Profile%20views&color=6C63FF&style=flat-square" alt="Profile Views" />
   <img src="https://img.shields.io/badge/Based_in-Churu,_Rajasthan-2b2b2b?style=flat-square" alt="Location" />
-  <img src="https://img.shields.io/badge/Open_to-Full--time_%C2%B7_Freelance-22c55e?style=flat-square" alt="Availability" />
+  <img src="https://img.shields.io/badge/Open_to-Full--time_%C2%B7_Relocation_%26_Remote-22c55e?style=flat-square" alt="Availability" />
 </p>
 
 </div>
@@ -35,13 +35,13 @@
 ```yaml
 name:       Milan Soni
 role:       AI Engineer · Backend & Full Stack Developer
-location:   Churu, Rajasthan, India
+location:   Churu, Rajasthan, India (Open to Relocation & Remote)
 education:  B.Tech CSE @ Global Institute of Technology, Jaipur — CGPA 8.10/10 ('26)
 recognition:
   - SIH 2023 National Winner — Ministry of Coal, top 1% of 44,000+ teams
   - Scopus-indexed publication — PiCET-2026 (IET Conference Proceedings)
-open_source: 7 PRs merged into OmniRoute — 90k+★ AI gateway, 375+ providers, 21,000+ tests
-open_to:    [Full-time roles, Freelance projects, AI consulting]
+open_source: 7 PRs merged into OmniRoute — 91k+★ AI gateway, 375+ providers, 21,000+ tests
+open_to:    [Full-time roles, AI / Backend / Full Stack, Relocation & Remote]
 ```
 
 I build production RAG pipelines, multi-agent LLM systems, and the backends that hold them
@@ -125,7 +125,7 @@ trained and the table is published **even though the proposed model loses**.
 <tr>
 <td width="50%" valign="top">
 
-### ⚡ [NLPForge](https://github.com/Iammilansoni/NLPFT-2)
+### ⚡ [NLPForge](https://github.com/Iammilansoni/NLPForge)
 **NL → validated REST API router**
 `FastAPI · pgvector HNSW · PostgreSQL RLS`
 
@@ -137,20 +137,22 @@ Ablated FlashRank off after benchmarking showed it degraded short-command routin
 
 `FastAPI` `PostgreSQL + pgvector` `RLS` `SQLAlchemy 2.0` `Pydantic v2` `Celery` `Next.js`
 
-[🔗 Code](https://github.com/Iammilansoni/NLPFT-2)
+[🔗 Code](https://github.com/Iammilansoni/NLPForge) · [📖 Case Study](https://milansoni.vercel.app/work/nlpforge-tester)
 
 </td>
 <td width="50%" valign="top">
 
-### 🎓 SmartLearnX
-**AI-assisted Learning Management System**
-`Freelance`
+### 💹 [FinSageAI360](https://milansoni.vercel.app/work/finsageai360)
+**Multi-tenant financial intelligence SaaS**
+`Built at OBG Outsourcing · Private repo`
 
-Adaptive LMS with Logistic Regression dropout risk scoring and Random Forest performance
-forecasting served from a FastAPI microservice, plus BERT quiz generation and a spaCy
-student support chatbot behind a React/Node.js frontend.
+Multi-tenant SaaS that ingests accounting feeds, normalises ledger entries, and enforces
+JWT + granular RBAC tenant isolation alongside automated anomaly-validation checks and
+interactive KPI reconciliation dashboards.
 
-`React` `TypeScript` `Node.js` `FastAPI` `MongoDB` `Redis` `Docker`
+`Next.js` `Node.js` `TypeScript` `MongoDB` `Prisma` `JWT` `RBAC`
+
+[📖 Case Study](https://milansoni.vercel.app/work/finsageai360)
 
 </td>
 </tr>
@@ -242,17 +244,6 @@ Next.js dashboards (8 LLM providers), 6-service Docker Compose stack, and 18 Ale
 </td>
 </tr>
 <tr>
-<td valign="top"><b>Jul – Aug<br/>2025</b></td>
-<td valign="top">
-
-**AI & Full Stack Developer · Freelance** — *Remote*
-Built SmartLearnX, an AI-assisted LMS with Logistic Regression dropout risk scoring and
-Random Forest performance forecasting in a FastAPI microservice behind a React/Node.js frontend,
-plus BERT quiz generation and a spaCy chatbot.
-
-</td>
-</tr>
-<tr>
 <td valign="top"><b>May – Jul<br/>2025</b></td>
 <td valign="top">
 
@@ -278,7 +269,7 @@ FAISS embeddings alongside Node.js REST APIs automating internal lookup workflow
 
 ## 🔧 Open Source Contributions — OmniRoute (Jul 2026 – Present)
 
-<sub>Part-time contributor to a 90k+★ universal AI gateway: one OpenAI-compatible endpoint over 375+ providers, MCP server, A2A protocol, 21,000+ tests.</sub>
+<sub>Part-time contributor to a 91k+★ universal AI gateway: one OpenAI-compatible endpoint over 375+ providers, MCP server, A2A protocol, 21,000+ tests.</sub>
 
 | PR | What it took | Impact |
 |:--|:--|:--|
@@ -390,7 +381,7 @@ More on [my blog](https://milansoni.vercel.app/blog) and [Medium](https://medium
 [![Medium](https://img.shields.io/badge/Medium-Follow-12100E?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@milansoni96946)
 [![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:milansoni96946@gmail.com)
 
-**💡 Open for full-time roles, freelance projects, and AI consulting.**
+**💡 Open for immediate full-time AI, Python Backend, and Full Stack roles across India & remote.**
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6C63FF,100:0A66C2&height=110&section=footer" width="100%"/>
 
