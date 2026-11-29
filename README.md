@@ -330,12 +330,7 @@ adopted directly into the shipped [**#6225**](https://github.com/cheaper-inferen
 
 <div align="center">
 
-<img src="assets/stats.svg" alt="Language mix across 50 repositories: TypeScript 69.6%, Python 18.2%, JavaScript 8.1%, Shell 1.9%, CSS 1.4%. 700 commits in the past year, 32 pull requests merged, 50 repositories." width="100%" />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=iammilansoni&hide_border=true&theme=tokyo-night&bg_color=0D1117&color=6C63FF&line=6C63FF&point=ffffff" />
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=iammilansoni&hide_border=true&theme=minimal&color=6C63FF&line=6C63FF" alt="Contribution activity over the last 31 days" width="100%" />
-</picture>
+<img src="assets/stats.svg" alt="Language mix across 6 public repositories: Python 49.8%, TypeScript 47.2%, CSS 1.7%, JavaScript 0.7%, Dockerfile 0.3%. 696 commits in the past year, 32 pull requests merged, 6 public repositories." width="100%" />
 
 </div>
 
