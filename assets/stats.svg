@@ -16,17 +16,17 @@
 <text class="l" x="34" y="63">across 6 public repositories, weighted by bytes</text>
 <clipPath id="r"><rect x="34" y="92" width="792" height="15" rx="7.5"/></clipPath>
 <g clip-path="url(#r)">
-<rect x="34.00" y="92" width="394.18" height="15" fill="#3572A5"/>
-<rect x="428.18" y="92" width="373.88" height="15" fill="#3178c6"/>
-<rect x="802.06" y="92" width="13.60" height="15" fill="#663399"/>
-<rect x="815.66" y="92" width="5.28" height="15" fill="#f1e05a"/>
-<rect x="820.94" y="92" width="2.00" height="15" fill="#384d54"/>
-<rect x="822.94" y="92" width="3.06" height="15" fill="#8b949e"/>
+<rect x="34.00" y="92" width="393.64" height="15" fill="#3572A5"/>
+<rect x="427.64" y="92" width="374.51" height="15" fill="#3178c6"/>
+<rect x="802.16" y="92" width="13.54" height="15" fill="#663399"/>
+<rect x="815.69" y="92" width="5.26" height="15" fill="#f1e05a"/>
+<rect x="820.96" y="92" width="1.99" height="15" fill="#384d54"/>
+<rect x="822.95" y="92" width="3.05" height="15" fill="#8b949e"/>
 </g>
 <circle cx="39.0" cy="132" r="5" fill="#3572A5"/>
-<text class="t" x="50.0" y="136">Python <tspan class="l">49.8%</tspan></text>
+<text class="t" x="50.0" y="136">Python <tspan class="l">49.7%</tspan></text>
 <circle cx="149.6" cy="132" r="5" fill="#3178c6"/>
-<text class="t" x="160.6" y="136">TypeScript <tspan class="l">47.2%</tspan></text>
+<text class="t" x="160.6" y="136">TypeScript <tspan class="l">47.3%</tspan></text>
 <circle cx="288.6" cy="132" r="5" fill="#663399"/>
 <text class="t" x="299.6" y="136">CSS <tspan class="l">1.7%</tspan></text>
 <circle cx="377.9" cy="132" r="5" fill="#f1e05a"/>
@@ -34,7 +34,7 @@
 <circle cx="516.9" cy="132" r="5" fill="#384d54"/>
 <text class="t" x="527.9" y="136">Dockerfile <tspan class="l">0.3%</tspan></text>
 <line class="rule" x1="34" y1="176" x2="826" y2="176" stroke-width="1"/>
-<text class="n" x="34" y="208">696</text>
+<text class="n" x="34" y="208">484</text>
 <text class="l" x="94" y="208">commits, past year</text>
 <text class="n" x="298" y="208">32</text>
 <text class="l" x="342" y="208">pull requests merged</text>
