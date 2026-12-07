@@ -13,31 +13,31 @@
 </style>
 <rect class="bg" x="0.5" y="0.5" width="859" height="231" rx="10" stroke-width="1"/>
 <text class="h" x="34" y="40">Language mix</text>
-<text class="l" x="34" y="63">across 6 public repositories, weighted by bytes</text>
+<text class="l" x="34" y="63">across 7 public repositories, weighted by bytes</text>
 <clipPath id="r"><rect x="34" y="92" width="792" height="15" rx="7.5"/></clipPath>
 <g clip-path="url(#r)">
-<rect x="34.00" y="92" width="393.64" height="15" fill="#3572A5"/>
-<rect x="427.64" y="92" width="374.51" height="15" fill="#3178c6"/>
-<rect x="802.16" y="92" width="13.54" height="15" fill="#663399"/>
-<rect x="815.69" y="92" width="5.26" height="15" fill="#f1e05a"/>
-<rect x="820.96" y="92" width="1.99" height="15" fill="#384d54"/>
-<rect x="822.95" y="92" width="3.05" height="15" fill="#8b949e"/>
+<rect x="34.00" y="92" width="417.01" height="15" fill="#3572A5"/>
+<rect x="451.01" y="92" width="350.98" height="15" fill="#3178c6"/>
+<rect x="802.00" y="92" width="13.01" height="15" fill="#663399"/>
+<rect x="815.01" y="92" width="5.61" height="15" fill="#f1e05a"/>
+<rect x="820.62" y="92" width="2.12" height="15" fill="#384d54"/>
+<rect x="822.74" y="92" width="3.26" height="15" fill="#8b949e"/>
 </g>
 <circle cx="39.0" cy="132" r="5" fill="#3572A5"/>
-<text class="t" x="50.0" y="136">Python <tspan class="l">49.7%</tspan></text>
+<text class="t" x="50.0" y="136">Python <tspan class="l">52.7%</tspan></text>
 <circle cx="149.6" cy="132" r="5" fill="#3178c6"/>
-<text class="t" x="160.6" y="136">TypeScript <tspan class="l">47.3%</tspan></text>
+<text class="t" x="160.6" y="136">TypeScript <tspan class="l">44.3%</tspan></text>
 <circle cx="288.6" cy="132" r="5" fill="#663399"/>
-<text class="t" x="299.6" y="136">CSS <tspan class="l">1.7%</tspan></text>
+<text class="t" x="299.6" y="136">CSS <tspan class="l">1.6%</tspan></text>
 <circle cx="377.9" cy="132" r="5" fill="#f1e05a"/>
 <text class="t" x="388.9" y="136">JavaScript <tspan class="l">0.7%</tspan></text>
 <circle cx="516.9" cy="132" r="5" fill="#384d54"/>
 <text class="t" x="527.9" y="136">Dockerfile <tspan class="l">0.3%</tspan></text>
 <line class="rule" x1="34" y1="176" x2="826" y2="176" stroke-width="1"/>
-<text class="n" x="34" y="208">484</text>
+<text class="n" x="34" y="208">516</text>
 <text class="l" x="94" y="208">commits, past year</text>
-<text class="n" x="298" y="208">32</text>
+<text class="n" x="298" y="208">50</text>
 <text class="l" x="342" y="208">pull requests merged</text>
-<text class="n" x="562" y="208">6</text>
+<text class="n" x="562" y="208">7</text>
 <text class="l" x="590" y="208">public repositories</text>
 </svg>
