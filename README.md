@@ -150,7 +150,7 @@ Multi-tenant SaaS that ingests accounting feeds, normalises ledger entries, and 
 JWT + granular RBAC tenant isolation alongside automated anomaly-validation checks and
 interactive KPI reconciliation dashboards.
 
-`Next.js` `Node.js` `TypeScript` `MongoDB` `Prisma` `JWT` `RBAC`
+`React` `Node.js` `Express.js` `MongoDB` `JWT` `RBAC`
 
 [📖 Case Study](https://milansoni.vercel.app/work/finsageai360)
 
@@ -251,7 +251,7 @@ ledger isolation and automated financial anomaly-validation checks for FinSageAI
 </td>
 </tr>
 <tr>
-<td valign="top"><b>Jun – Aug<br/>2024</b></td>
+<td valign="top"><b>Jul – Aug<br/>2024</b></td>
 <td valign="top">
 
 **Software Developer Intern · Om Logistics Ltd.** — *Delhi*
@@ -355,7 +355,7 @@ More on [my blog](https://milansoni.vercel.app/blog) and [Medium](https://medium
 ## 🎓 Education & Credentials
 
 **B.Tech, Computer Science & Engineering** — Global Institute of Technology, Jaipur
-*Oct 2022 – Apr 2026 · CGPA **8.10/10***
+*Oct 2022 – May 2026 · CGPA **8.10/10***
 
 - 🏆 **Smart India Hackathon 2023 — National Winner** · Ministry of Coal, top 1% of 44,000+ teams
 - 📄 **Scopus-Indexed Publication** — PiCET-2026 (IET Conference Proceedings): hybrid attention-based temporal modeling
