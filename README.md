@@ -289,7 +289,7 @@ adopted directly into the shipped [**#6225**](https://github.com/cheaper-inferen
 <div align="center">
 
 **Languages**<br/>
-<img src="https://skillicons.dev/icons?i=py,ts,js,cpp" height="42" />
+<img src="https://skillicons.dev/icons?i=py,ts,js" height="42" />
 
 **AI / ML**<br/>
 <img src="https://img.shields.io/badge/RAG_Pipelines-6C63FF?style=flat-square"/>
