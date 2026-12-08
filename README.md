@@ -131,7 +131,7 @@ trained and the table is published **even though the proposed model loses**.
 
 Routes plain-English instructions (`"refund order 8820"`) to OpenAPI-validated REST endpoints
 across **20+ LLM & embedding providers** via `pgvector` HNSW, Pydantic rules + local Ollama
-fallback, and PostgreSQL Row-Level Security (**43** tenancy endpoints, **229** pytest tests).
+fallback, and PostgreSQL Row-Level Security (**43** tenancy endpoints, **94** pytest tests).
 Ablated FlashRank off after benchmarking showed it degraded short-command routing
 (**59% → 80%** top-1, **97%** top-3 on 180-query CI gate; **98%** precision cutting invented values **55 → 1**).
 
@@ -222,10 +222,7 @@ mining corpus. If it drops below the floor, the build fails:
 | Recall@5 | 0.85 | **0.958** |
 | nDCG@5 | 0.75 | **0.968** |
 
-<sub>**321 unit tests** (262 pytest unit + 59 pillar architecture unittest) and **18 retrieval
-metric checks** pass offline (`black`, `isort`, `eslint`, and Next.js build gated in CI);
-**380 tests collected** across unit, PostgreSQL integration, and LLM-eval suites · Python 3.14
-(`uv`) + Next.js 16 · **$0/month** infrastructure (Vercel + HuggingFace Docker Spaces + Supabase).</sub>
+<sub>**43 offline tests** (`39` unit & external-boundary + `4` retrieval metric checks) and **48 PostgreSQL + pgvector API integration tests** (**91 core pytest tests**, plus retrieval-eval & optional RAG checks; `black`, `isort`, `mypy`, `bandit`, `eslint`, and Next.js build gated in CI) · Python 3.14 (`uv`) + Next.js 16 · **$0/month** infrastructure (Vercel + HuggingFace Docker Spaces + Supabase).</sub>
 
 ---
 
