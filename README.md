@@ -40,7 +40,7 @@ education:  B.Tech CSE @ Global Institute of Technology, Jaipur — CGPA 8.10/10
 recognition:
   - SIH 2023 National Winner — Ministry of Coal, top 1% of 44,000+ teams
   - Scopus-indexed publication — PiCET-2026 (IET Conference Proceedings)
-open_source: 7 PRs merged into OmniRoute — 91k+★ AI gateway, 375+ providers, 21,000+ tests
+open_source: 7 PRs merged into OmniRoute — 95k+★ AI gateway, 375+ providers, 21,000+ tests
 open_to:    [Full-time roles, AI / Backend / Full Stack, Relocation & Remote]
 ```
 
@@ -176,7 +176,7 @@ interactive KPI reconciliation dashboards.
 **Today** → 5 specialized agents across 3 LLM providers (**Groq**, **NVIDIA NIM**, **Mistral**) with
 quota-aware failover + **Gemini** 768d embeddings, hybrid retrieval (`pgvector` HNSW +
 PostgreSQL `tsvector` GIN + `MiniLM` cross-encoder reranking), a blocking retrieval-quality CI
-gate, Clerk RS256 auth with SSRF and prompt-injection guards, **37 REST endpoints**, and
+gate, Clerk RS256 auth with SSRF and prompt-injection guards, **38 REST endpoints**, and
 content-addressed Redis caching live on free-tier infrastructure.
 
 </td></tr>
@@ -266,7 +266,7 @@ FAISS embeddings alongside Node.js REST APIs automating internal lookup workflow
 
 ## 🔧 Open Source Contributions — OmniRoute (Jul 2026 – Present)
 
-<sub>Part-time contributor to a 91k+★ universal AI gateway: one OpenAI-compatible endpoint over 375+ providers, MCP server, A2A protocol, 21,000+ tests.</sub>
+<sub>Part-time contributor to a 95k+★ universal AI gateway: one OpenAI-compatible endpoint over 375+ providers, MCP server, A2A protocol, 21,000+ tests.</sub>
 
 | PR | What it took | Impact |
 |:--|:--|:--|
