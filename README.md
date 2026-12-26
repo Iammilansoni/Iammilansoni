@@ -36,7 +36,7 @@
 name:       Milan Soni
 role:       AI Engineer · Backend & Full Stack Developer
 location:   Churu, Rajasthan, India (Open to Relocation & Remote)
-education:  B.Tech CSE @ Global Institute of Technology, Jaipur — CGPA 8.10/10 ('26)
+education:  B.Tech CSE @ Global Institute of Technology, Jaipur — CGPA 7.99/10 ('26)
 recognition:
   - SIH 2023 National Winner — Ministry of Coal, top 1% of 44,000+ teams
   - Scopus-indexed publication — PiCET-2026 (IET Conference Proceedings)
@@ -355,7 +355,7 @@ More on [my blog](https://milansoni.vercel.app/blog) and [Medium](https://medium
 ## 🎓 Education & Credentials
 
 **B.Tech, Computer Science & Engineering** — Global Institute of Technology, Jaipur
-*Oct 2022 – May 2026 · CGPA **8.10/10***
+*Oct 2022 – May 2026 · CGPA **7.99/10***
 
 - 🏆 **Smart India Hackathon 2023 — National Winner** · Ministry of Coal, top 1% of 44,000+ teams
 - 📄 **Scopus-Indexed Publication** — PiCET-2026 (IET Conference Proceedings): hybrid attention-based temporal modeling
