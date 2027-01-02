@@ -101,7 +101,7 @@ at Hit Rate@5 1.000**, at $0/month.
 
 `FastAPI` `Python 3.14` `uv` `Next.js 16` `React 19` `NVIDIA NIM` `pgvector` `Supabase` `Upstash` `Clerk` `Docker`
 
-[🔗 Code](https://github.com/Iammilansoni/MiningNiti) · [🌐 Live](https://miningniti.vercel.app/) · [🤗 API](https://milan1-miningniti-api.hf.space/api/v1/health) · [📖 Spotlight](#-miningniti--the-flagship)
+[▶ Watch the 66-second demo](https://miningniti.vercel.app/miningniti-demo.mp4) · [🔗 Code](https://github.com/Iammilansoni/MiningNiti) · [🌐 Live](https://miningniti.vercel.app/) · [🤗 API](https://milan1-miningniti-api.hf.space/api/v1/health) · [📖 Spotlight](#-miningniti--the-flagship)
 
 </td>
 <td width="50%" valign="top">
@@ -161,6 +161,12 @@ interactive KPI reconciliation dashboards.
 ---
 
 ## 🏆 MiningNiti — the flagship
+
+[![Watch the MiningNiti walkthrough](https://raw.githubusercontent.com/Iammilansoni/MiningNiti/main/frontend/public/miningniti-preview.webp)](https://miningniti.vercel.app/miningniti-demo.mp4)
+
+[Watch the 66-second demo](https://miningniti.vercel.app/miningniti-demo.mp4) · [Read the case study](https://milansoni.vercel.app/work/miningniti)
+
+Choose a question from the Prompt Library, trace a late log entry to the inspection report and export the audit. The demo uses sample records and scripted API responses.
 
 > **Two builds, two years apart.** The Smart India Hackathon 2023 entry — a *team*
 > prototype against the Ministry of Coal problem statement — won the National Finale and
